@@ -1,0 +1,149 @@
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="{{ url_for('static', filename='js/family_tree.js') }}" defer></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ person.full_name }} - Family Tree</title>
+
+    <style>
+        #family-tree {
+    width: 100%;
+    height: 700px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: auto;
+}
+    </style>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Family Tree Database</h1>
+        <nav>
+            <a href="/">Back to People</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>{{ person.full_name }}</h2>
+
+        <p><strong>Database ID:</strong> {{ person.person_id }}</p>
+        <p><strong>GEDCOM ID:</strong> {{ person.gedcom_id }}</p>
+        <p><strong>Gender:</strong> {{ person.gender }}</p>
+
+        <h3>Life Events</h3>
+
+        {% if events %}
+            <ul>
+                {% for event in events %}
+                    <li>
+                        <strong>
+                            {% if event.event_type == 'BIRT' %}Birth
+                            {% elif event.event_type == 'DEAT' %}Death
+                            {% elif event.event_type == 'BURI' %}Burial
+                            {% elif event.event_type == 'RESI' %}Residence
+                            {% elif event.event_type == 'MARR' %}Marriage
+                            {% elif event.event_type == 'DIV' %}Divorce
+                            {% elif event.event_type == 'EVEN' %}Other Event
+                            {% else %}{{ event.event_type }}
+                            {% endif %}
+                        </strong>
+
+                        {% if event.event_date %}
+                            — {{ event.event_date }}
+                        {% endif %}
+
+                        {% if event.place_name %}
+                            <br>
+                            <em>{{ event.place_name }}</em>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No life events recorded.</p>
+        {% endif %}
+
+        <h3>Family Tree</h3>
+        <p>Click a relative to explore their family connections.</p>
+<div class="tree-controls">
+    <button id="zoom-in">Zoom In +</button>
+    <button id="zoom-out">Zoom Out −</button>
+    <button id="reset-zoom">Reset View</button>
+</div>
+        <div id="family-tree"></div>
+
+        <h3>Family Members</h3>
+
+        <h3>Parents</h3>
+        {% set parents = family_members | selectattr('relationship_to_person', 'equalto', 'PARENT') | list %}
+        {% if parents %}
+            <ul>
+                {% for member in parents %}
+                    <li>
+                        <a href="/person/{{ member.person_id }}">
+                            {{ member.full_name }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No parents recorded.</p>
+        {% endif %}
+
+        <h3>Siblings</h3>
+        {% set siblings = family_members | selectattr('relationship_to_person', 'equalto', 'SIBLING') | list %}
+        {% if siblings %}
+            <ul>
+                {% for member in siblings %}
+                    <li>
+                        <a href="/person/{{ member.person_id }}">
+                            {{ member.full_name }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No siblings recorded.</p>
+        {% endif %}
+
+        <h3>Spouses</h3>
+        {% set spouses = family_members | selectattr('relationship_to_person', 'equalto', 'SPOUSE') | list %}
+        {% if spouses %}
+            <ul>
+                {% for member in spouses %}
+                    <li>
+                        <a href="/person/{{ member.person_id }}">
+                            {{ member.full_name }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No spouses recorded.</p>
+        {% endif %}
+
+        <h3>Children</h3>
+        {% set children = family_members | selectattr('relationship_to_person', 'equalto', 'CHILD') | list %}
+        {% if children %}
+            <ul>
+                {% for member in children %}
+                    <li>
+                        <a href="/person/{{ member.person_id }}">
+                            {{ member.full_name }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No children recorded.</p>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

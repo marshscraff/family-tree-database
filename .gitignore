@@ -1,0 +1,24 @@
+﻿# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Original genealogy data
+*.ged
+*.GED
+
+# Database backups
+database_backups/
+*.sql.gz
+
+# IDE and operating system files
+.vscode/
+.DS_Store
+Thumbs.db

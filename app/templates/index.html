@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree Database</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f1f5f9;
+        color: #1e293b;
+    }
+
+    header {
+        background-color: #1e293b;
+        color: white;
+        padding: 20px 40px;
+    }
+
+    header h1 {
+        margin: 0 0 10px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+    }
+
+    main {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 10px;
+    }
+
+    #search {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        margin-bottom: 20px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    #people-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .person {
+        padding: 14px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .person a {
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    .person a:hover {
+        text-decoration: underline;
+    }
+
+    .person span {
+        color: #64748b;
+        margin-left: 6px;
+    }
+</style>
+</head>
+<body>
+
+    <header>
+        <h1>Family Tree Database</h1>
+        <nav>
+    <a href="/">People</a>
+    <a href="/statistics">Statistics</a>
+</nav>
+    </header>
+
+    <main>
+        <h2>People Directory</h2>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search for a person..."
+        >
+        <p id="result-count"></p>
+        <ul id="people-list">
+            {% for person in people %}
+                <li class="person">
+                    <a href="/person/{{ person.person_id }}">
+    <strong>{{ person.full_name }}</strong>
+</a>
+                    <span>({{ person.gender }})</span>
+                </li>
+            {% endfor %}
+        </ul>
+        <p id="no-results" style="display: none;">
+    No people found. Try a different search.
+</p>
+    </main>
+
+    <script>
+    const search = document.getElementById("search");
+    const people = document.querySelectorAll(".person");
+    const resultCount = document.getElementById("result-count");
+        const noResults = document.getElementById("no-results");
+    function updateResults() {
+        const term = search.value.toLowerCase();
+        let visibleCount = 0;
+
+        people.forEach(function (person) {
+            const name = person.textContent.toLowerCase();
+
+            if (name.includes(term)) {
+                person.style.display = "";
+                visibleCount++;
+            } else {
+                person.style.display = "none";
+            }
+        });
+
+        resultCount.textContent =
+            visibleCount + (visibleCount === 1 ? " person found" : " people found");
+            noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    search.addEventListener("input", updateResults);
+
+    updateResults();
+</script>
+
+</body>
+</html>
