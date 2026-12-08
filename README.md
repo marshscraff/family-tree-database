@@ -50,44 +50,85 @@ git clone https://github.com/marshscraff/family-tree-database.git
 cd family-tree-database
 ```
 
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-Activate it on Windows PowerShell:
+### 2. Create and activate a virtual environment
 
 ```powershell
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
 ### 3. Install dependencies
 
-```bash
+```powershell
 pip install -r requirements.txt
 ```
 
-### 4. Configure database credentials
+### 4. Configure environment variables
 
-Create a `.env` file in the project root using `.env.example` as a template.
+Create a `.env` file in the project root by copying `.env.example`.
 
-Enter your local MySQL credentials in that file.
+Configure your local MySQL credentials:
 
-### 5. Create the database
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=family_tree
+```
 
-Create a MySQL database named `family_tree`.
+The application uses the included sample GEDCOM file by default:
 
-Run the numbered SQL migration files in the `migrations/` directory in order to create the database tables.
+`sample_data/sample_family.ged`
 
-### 6. Import genealogy data
+To import a different GEDCOM file, add its local path to `.env`:
 
-Place your GEDCOM file locally and use the Python scripts in the `importer/` directory to parse and import the data.
+```env
+GEDCOM_FILE=C:/path/to/your/family_tree.ged
+```
+
+Keep `.env` and personal GEDCOM files private. Do not commit them to GitHub.
+
+### 5. Create the MySQL database
+
+Create a database named `family_tree` in MySQL.
+
+Open each SQL migration file in MySQL Workbench and execute them in numerical order, starting with 001 and ending with the latest migration. Execute each migration before opening the next one.
+
+The migrations create the database tables and update the schema.
+
+### 6. Import GEDCOM data
+
+The repository includes a fictional sample family tree for testing.
+
+Run the following commands from the project root, in this order:
+
+```powershell
+python -m importer.import_gedcom_tags
+python -m importer.import_people
+python -m importer.import_families
+python -m importer.import_repositories
+python -m importer.import_sources
+python -m importer.import_media
+python -m importer.import_individual_events
+python -m importer.import_family_events
+python -m importer.import_notes
+python -m importer.import_citations
+python -m importer.import_person_media
+python -m importer.import_media_links
+```
+
+These importers populate the database with people, relationships, events, sources, citations, notes, and media references.
+
+Run the import process against a newly created database. The GEDCOM tag importer clears and rebuilds the `GedcomTag` table.
 
 ### 7. Run the application
 
-```bash
+```powershell
 python -m flask --app app.app run --debug
 ```
 
-Open `http://127.0.0.1:5000` in your browser.
+Open the application in your browser:
+
+`http://127.0.0.1:5000`
+
+Press `Ctrl+C` in the terminal to stop the development server.
