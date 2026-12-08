@@ -1,8 +1,7 @@
 from importer.gedcom_parser import parse_gedcom
+from importer.gedcom_config import GEDCOM_FILE
 
-GEDCOM_FILE = (
-    r"C:\Users\fluff\OneDrive\Desktop\Scrafford Family Tree.ged"
-)
+
 
 records = parse_gedcom(GEDCOM_FILE)
 

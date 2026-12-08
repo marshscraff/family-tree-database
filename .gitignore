@@ -13,6 +13,9 @@ __pycache__/
 # Original genealogy data
 *.ged
 *.GED
+!sample_data/
+!sample_data/*.ged
+!sample_data/*.GED
 
 # Database backups
 database_backups/

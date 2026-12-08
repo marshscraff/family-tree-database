@@ -1,11 +1,10 @@
 
 from importer.gedcom_parser import parse_gedcom
+from importer.gedcom_config import GEDCOM_FILE
 from database.db_connection import get_connection
 
 
-GEDCOM_FILE = (
-    r"C:\Users\fluff\OneDrive\Desktop\Scrafford Family Tree.ged"
-)
+
 
 EVENT_TAGS = {"MARR", "DIV"}
 

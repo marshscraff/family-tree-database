@@ -1,11 +1,14 @@
-
 from pathlib import Path
 from collections import Counter
 import re
+from importer.gedcom_config import GEDCOM_FILE
 
-gedcom_path = Path(
-    r"C:\Users\fluff\OneDrive\Desktop\Scrafford Family Tree.ged"
-)
+gedcom_path = GEDCOM_FILE
+
+if not gedcom_path.exists():
+    print("GEDCOM file not found!")
+    raise SystemExit
+
 
 tag_counts = Counter()
 

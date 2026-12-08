@@ -1,0 +1,91 @@
+﻿0 HEAD
+1 SOUR Family Tree Database Demo
+2 VERS 1.0
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Arthur /Bennett/
+2 GIVN Arthur
+2 SURN Bennett
+1 SEX M
+1 BIRT
+2 DATE 12 MAR 1920
+2 PLAC Portland, Oregon, USA
+1 DEAT
+2 DATE 8 JUN 1995
+2 PLAC Portland, Oregon, USA
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Eleanor /Bennett/
+2 GIVN Eleanor
+2 SURN Bennett
+1 SEX F
+1 BIRT
+2 DATE 25 JUL 1923
+2 PLAC Salem, Oregon, USA
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Robert /Bennett/
+2 GIVN Robert
+2 SURN Bennett
+1 SEX M
+1 BIRT
+2 DATE 14 FEB 1948
+2 PLAC Portland, Oregon, USA
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Linda /Bennett/
+2 GIVN Linda
+2 SURN Bennett
+1 SEX F
+1 BIRT
+2 DATE 9 SEP 1950
+2 PLAC Portland, Oregon, USA
+1 FAMC @F1@
+0 @I5@ INDI
+1 NAME Margaret /Collins/
+2 GIVN Margaret
+2 SURN Collins
+1 SEX F
+1 BIRT
+2 DATE 3 MAY 1951
+2 PLAC Eugene, Oregon, USA
+1 FAMS @F2@
+0 @I6@ INDI
+1 NAME Daniel /Bennett/
+2 GIVN Daniel
+2 SURN Bennett
+1 SEX M
+1 BIRT
+2 DATE 17 NOV 1975
+2 PLAC Seattle, Washington, USA
+1 FAMC @F2@
+0 @I7@ INDI
+1 NAME Emily /Bennett/
+2 GIVN Emily
+2 SURN Bennett
+1 SEX F
+1 BIRT
+2 DATE 22 JAN 1979
+2 PLAC Seattle, Washington, USA
+1 FAMC @F2@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 CHIL @I4@
+1 MARR
+2 DATE 10 OCT 1945
+2 PLAC Portland, Oregon, USA
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I5@
+1 CHIL @I6@
+1 CHIL @I7@
+1 MARR
+2 DATE 20 JUN 1972
+2 PLAC Portland, Oregon, USA
+0 TRLR

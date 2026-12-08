@@ -1,8 +1,13 @@
 from pathlib import Path
+from collections import Counter
+import re
+from importer.gedcom_config import GEDCOM_FILE
 
-GEDCOM_FILE = Path(
-    r"C:\Users\fluff\OneDrive\Desktop\Scrafford Family Tree.ged"
-)
+gedcom_path = GEDCOM_FILE
+
+if not gedcom_path.exists():
+    print("GEDCOM file not found!")
+    raise SystemExit
 
 with GEDCOM_FILE.open("r", encoding="utf-8-sig") as file:
     for line_number, line in enumerate(file, start=1):
